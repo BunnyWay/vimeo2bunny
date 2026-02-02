@@ -1,0 +1,56 @@
+name: Build and Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - os: macos-latest
+            target: node20-macos-x64
+            artifact: vimeo2bunny-macos-x64
+          - os: macos-latest
+            target: node20-macos-arm64
+            artifact: vimeo2bunny-macos-arm64
+          - os: ubuntu-latest
+            target: node20-linux-x64
+            artifact: vimeo2bunny-linux-x64
+          - os: windows-latest
+            target: node20-win-x64
+            artifact: vimeo2bunny-win-x64.exe
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run build
+      - run: npx @yao-pkg/pkg . --target ${{ matrix.target }} --output dist/binaries/${{ matrix.artifact }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: dist/binaries/${{ matrix.artifact }}*
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist/binaries
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v1
+        with:
+          files: dist/binaries/*
+          generate_release_notes: true
