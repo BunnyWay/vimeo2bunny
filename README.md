@@ -14,7 +14,7 @@ A command-line tool to migrate videos from Vimeo to Bunny.net Stream, preserving
 ## Requirements
 
 - Node.js 18+
-- Vimeo Pro/Premium/Business account (required for download links)
+- Vimeo Standard or Advanced plan (required for download links)
 - Bunny.net account with a Stream library
 
 ## Installation
@@ -171,7 +171,7 @@ vimeo2bunny status
 
 ### "No download link available"
 
-Your Vimeo account needs Pro/Premium/Business tier to access download links.
+Your Vimeo account needs a Standard or Advanced plan to access download links.
 
 ### "URL expired"
 
