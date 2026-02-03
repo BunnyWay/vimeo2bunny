@@ -1,5 +1,5 @@
 {
-  "name": "vimeo2bunny-cli",
+  "name": "vimeo2bunny",
   "version": "1.0.0",
   "description": "CLI tool to migrate videos from Vimeo to Bunny.net Stream",
   "main": "dist/index.js",
@@ -29,8 +29,16 @@
     "migration",
     "cli"
   ],
-  "author": "",
+  "author": "Bunny.net",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BunnyWay/vimeo2bunny.git"
+  },
+  "homepage": "https://github.com/BunnyWay/vimeo2bunny#readme",
+  "bugs": {
+    "url": "https://github.com/BunnyWay/vimeo2bunny/issues"
+  },
   "dependencies": {
     "axios": "^1.6.0",
     "chalk": "^4.1.2",

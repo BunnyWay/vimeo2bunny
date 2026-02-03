@@ -5,7 +5,7 @@
  * - Linux: libsecret (GNOME Keyring / KWallet)
  */
 
-const SERVICE_NAME = 'vimeo2bunny-cli';
+const SERVICE_NAME = 'vimeo2bunny';
 
 // Credential account names
 const VIMEO_TOKEN_ACCOUNT = 'vimeo-token';

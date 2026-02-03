@@ -43,7 +43,7 @@ Download the appropriate binary from [Releases](https://github.com/BunnyWay/vime
 
 ```bash
 # Clone or download this project
-cd vimeo2bunny-cli
+cd vimeo2bunny
 
 # Install dependencies
 npm install
