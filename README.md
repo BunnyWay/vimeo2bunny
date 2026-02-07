@@ -1,133 +1,108 @@
-# Vimeo to Bunny.net Stream Migration CLI
+# vimeo2bunny
 
-A command-line tool to migrate videos from Vimeo to Bunny.net Stream, preserving folder structure and metadata without downloading video files locally.
+Migrate videos from Vimeo to [Bunny.net Stream](https://bunny.net/stream/). Videos transfer directly from Vimeo to Bunny via URL fetch — nothing is downloaded to your machine.
 
-## Features
+## Quick Start
 
-- **Direct URL Transfer**: Uses Bunny's URL fetch feature - videos transfer directly from Vimeo to Bunny without downloading locally
-- **Folder Preservation**: Vimeo folders are converted to Bunny collections
-- **Metadata Mapping**: Preserves title, description, and tags
-- **Resumable Migrations**: Can resume interrupted migrations
-- **Dry Run Mode**: Preview migration plan before executing
-- **Progress Tracking**: Real-time progress display with status indicators
-
-## Requirements
-
-- Node.js 18+
-- Vimeo Standard or Advanced plan (required for download links)
-- Bunny.net account with a Stream library
+```bash
+# Run directly (no install needed)
+npx vimeo2bunny config
+npx vimeo2bunny migrate
+```
 
 ## Installation
 
-### Quick Install (Recommended)
+### npx (recommended — zero install)
 
-**macOS/Linux:**
-```bash
-curl -fsSL https://raw.githubusercontent.com/BunnyWay/vimeo2bunny/main/scripts/install.sh | bash
-```
-
-**Windows (PowerShell):**
-```powershell
-irm https://raw.githubusercontent.com/BunnyWay/vimeo2bunny/main/scripts/install.ps1 | iex
-```
-
-### Manual Download
-
-Download the appropriate binary from [Releases](https://github.com/BunnyWay/vimeo2bunny/releases):
-- macOS (Intel): `vimeo2bunny-macos-x64`
-- macOS (Apple Silicon): `vimeo2bunny-macos-arm64`
-- Linux: `vimeo2bunny-linux-x64`
-- Windows: `vimeo2bunny-win-x64.exe`
-
-### From Source
+Just prefix any command with `npx`:
 
 ```bash
-# Clone or download this project
+npx vimeo2bunny <command>
+```
+
+### npm global install
+
+```bash
+npm install -g vimeo2bunny
+vimeo2bunny <command>
+```
+
+### From source
+
+```bash
+git clone https://github.com/BunnyWay/vimeo2bunny.git
 cd vimeo2bunny
-
-# Install dependencies
 npm install
-
-# Build the project
 npm run build
-
-# Link globally (optional)
-npm link
+npm link  # makes `vimeo2bunny` available globally
 ```
 
-## Configuration
+## Setup
 
-### Getting Vimeo Credentials
+You need API credentials from both Vimeo and Bunny.net.
 
-1. Go to [Vimeo Developer Portal](https://developer.vimeo.com/apps)
-2. Create a new app or use an existing one
+### 1. Get your Vimeo access token
+
+1. Go to the [Vimeo Developer Portal](https://developer.vimeo.com/apps)
+2. Create or select an app
 3. Generate an access token with scopes: `public`, `private`, `video_files`
 
-### Getting Bunny Stream Credentials
+> **Note:** A Vimeo Standard or Advanced plan is required for download links.
 
-1. Log in to [Bunny.net Panel](https://panel.bunny.net)
-2. Navigate to your Stream library
-3. Go to **API** section
-4. Copy the **Library ID** and **Library API Key**
+### 2. Get your Bunny Stream credentials
 
-Note: This tool uses only the library-specific API key, not the account-level API key.
+1. Log in to [Bunny.net](https://panel.bunny.net)
+2. Open your Stream library → **API** section
+3. Copy the **Library ID** and **Library API Key**
 
-### Configure the CLI
+> This uses the library-specific API key, not the account-level key.
+
+### 3. Configure the CLI
 
 ```bash
 vimeo2bunny config
 ```
 
-You'll be prompted to enter:
-- Vimeo access token
-- Bunny Stream Library API key
-- Bunny Stream Library ID
+You'll be prompted for your Vimeo token, Bunny Library ID, and Bunny API key.
 
-Alternatively, you can use environment variables in a `.env` file:
+Alternatively, set environment variables (or use a `.env` file):
 
-```env
-VIMEO_ACCESS_TOKEN=your_token
-BUNNY_LIBRARY_ID=your_library_id
-BUNNY_LIBRARY_API_KEY=your_library_api_key
+```bash
+export VIMEO_ACCESS_TOKEN=your_token
+export BUNNY_LIBRARY_ID=your_library_id
+export BUNNY_LIBRARY_API_KEY=your_api_key
 ```
 
 ## Usage
 
-### List Vimeo Content
-
-Preview your Vimeo videos and folders:
+### List your Vimeo content
 
 ```bash
-# List everything
-vimeo2bunny list
-
-# List only folders
-vimeo2bunny list --folders
-
-# List only videos
-vimeo2bunny list --videos
+vimeo2bunny list             # everything
+vimeo2bunny list --folders   # folders only
+vimeo2bunny list --videos    # videos only
 ```
 
-### Run Migration
+### Migrate videos
 
 ```bash
-# Preview migration (no changes made)
+# Preview what will happen (no changes made)
 vimeo2bunny migrate --dry-run
 
-# Run migration
+# Run the migration
 vimeo2bunny migrate
 
-# Migrate specific folder only
+# Migrate a specific folder
 vimeo2bunny migrate --folder <vimeo-folder-id>
 
-# Adjust concurrency (default: 3)
+# Adjust parallel transfers (default: 3, max: 20)
 vimeo2bunny migrate --concurrency 5
 
-# Resume interrupted migration
+# Resume an interrupted migration
 vimeo2bunny migrate --resume
 ```
 
-### Check Status
+### Check migration status
 
 ```bash
 vimeo2bunny status
@@ -135,52 +110,29 @@ vimeo2bunny status
 
 ## How It Works
 
-1. **Discovery**: Fetches all videos and folders from your Vimeo account
-2. **Collection Creation**: Creates Bunny collections matching your Vimeo folder structure
-3. **URL Fetch**: For each video:
-   - Gets a fresh download URL from Vimeo (URLs expire after 24h)
-   - Sends the URL to Bunny's fetch endpoint
-   - Bunny downloads the video directly from Vimeo
-4. **Metadata Transfer**: Sets title, description, and tags on the Bunny video
-5. **Progress Tracking**: Saves state to allow resuming if interrupted
+1. **Discover** — Fetches all videos and folders from your Vimeo account
+2. **Map folders** — Creates Bunny collections matching your Vimeo folder structure
+3. **Transfer** — For each video, gets a download URL from Vimeo and sends it to Bunny's fetch endpoint. Bunny downloads directly from Vimeo.
+4. **Metadata** — Copies title, description, and tags to the Bunny video
+5. **Track** — Saves progress to `~/.vimeo2bunny/migration-state.json` so migrations can be resumed
 
-## Metadata Mapping
+### What gets migrated
 
-| Vimeo Field | Bunny Field | Notes |
-|-------------|-------------|-------|
+| Vimeo | Bunny | Notes |
+|-------|-------|-------|
 | `name` | `title` | Direct mapping |
 | `description` | `metaTags[description]` | Stored as meta tag |
 | `tags` | `metaTags[keywords]` | Comma-separated |
-| Folder | Collection | Folder→Collection mapping |
-
-## Progress Indicators
-
-```
-├─ My Folder (3 videos)
-│  ├─ ✓ Video 1.mp4
-│  ├─ ⟳ Video 2.mp4 (processing 45%)
-│  └─ ○ Video 3.mp4 (pending)
-```
-
-- `✓` - Completed
-- `⟳` - Processing (with percentage)
-- `○` - Pending
-- `✗` - Failed
+| Folder | Collection | Folder → Collection |
 
 ## Troubleshooting
 
-### "No download link available"
+**"No download link available"** — Your Vimeo plan must be Standard or Advanced to access download links.
 
-Your Vimeo account needs a Standard or Advanced plan to access download links.
+**"URL expired"** — Vimeo download URLs expire after 24 hours. The tool fetches fresh URLs, but very long pauses may require restarting.
 
-### "URL expired"
-
-Download URLs expire after 24 hours. The tool fetches fresh URLs for each video, but if a migration is paused for too long, you may need to restart.
-
-### "Rate limited"
-
-Both Vimeo and Bunny have rate limits. The tool handles this automatically with exponential backoff.
+**"Rate limited"** — Handled automatically with exponential backoff. No action needed.
 
 ## License
 
-MIT
+MIT — see [LICENSE](LICENSE)

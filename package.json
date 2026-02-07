@@ -4,11 +4,18 @@
   "description": "CLI tool to migrate videos from Vimeo to Bunny.net Stream",
   "main": "dist/index.js",
   "bin": {
-    "vimeo2bunny": "./dist/index.js"
+    "vimeo2bunny": "dist/index.js"
   },
+  "files": [
+    "dist/",
+    "!dist/binaries",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "build": "tsc",
     "build:binaries": "npm run build && pkg . --out-path dist/binaries",
+    "prepublishOnly": "npm run build",
     "start": "node dist/index.js",
     "dev": "ts-node src/index.ts"
   },
@@ -29,11 +36,11 @@
     "migration",
     "cli"
   ],
-  "author": "Bunny.net",
+  "author": "bunny.net",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/BunnyWay/vimeo2bunny.git"
+    "url": "git+https://github.com/BunnyWay/vimeo2bunny.git"
   },
   "homepage": "https://github.com/BunnyWay/vimeo2bunny#readme",
   "bugs": {
@@ -47,9 +54,11 @@
     "conf": "^10.2.0",
     "dotenv": "^16.3.1",
     "@inquirer/prompts": "^3.3.0",
-    "keytar": "^7.9.0",
     "ora": "^5.4.1",
     "zod": "^3.22.0"
+  },
+  "optionalDependencies": {
+    "keytar": "^7.9.0"
   },
   "devDependencies": {
     "@types/cli-progress": "^3.11.5",
