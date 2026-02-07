@@ -1,7 +1,7 @@
 {
   "name": "vimeo2bunny",
-  "version": "1.0.0",
-  "description": "CLI tool to migrate videos from Vimeo to Bunny.net Stream",
+  "version": "1.0.1",
+  "description": "CLI tool to migrate videos from Vimeo to bunny.net Stream",
   "main": "dist/index.js",
   "bin": {
     "vimeo2bunny": "dist/index.js"

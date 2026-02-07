@@ -1,6 +1,6 @@
 # vimeo2bunny
 
-Migrate videos from Vimeo to [Bunny.net Stream](https://bunny.net/stream/). Videos transfer directly from Vimeo to Bunny via URL fetch — nothing is downloaded to your machine.
+Migrate videos from Vimeo to [bunny.net Stream](https://bunny.net/stream/). Videos transfer directly from Vimeo to bunny.net via URL fetch — nothing is downloaded to your machine.
 
 ## Quick Start
 
@@ -39,19 +39,29 @@ npm link  # makes `vimeo2bunny` available globally
 
 ## Setup
 
-You need API credentials from both Vimeo and Bunny.net.
+You need API credentials from both Vimeo and bunny.net.
 
 ### 1. Get your Vimeo access token
 
-1. Go to the [Vimeo Developer Portal](https://developer.vimeo.com/apps)
-2. Create or select an app
-3. Generate an access token with scopes: `public`, `private`, `video_files`
+1. Go to the [Vimeo Developer Portal](https://developer.vimeo.com/apps) and log in
+2. Click **Create an app** (or select an existing one)
+   - Enter any app name — avoid including "Vimeo" in the name as it will be rejected
+   - Add a brief description (e.g. "Video migration tool")
+   - Select **No** for "Will people besides you be able to access your app?"
+   - Accept the terms and click **Create App**
+3. On your new app's page, go to the **Authentication** section in the left sidebar
+4. Under **Generate an access token**, select **Authenticated (you)** and check these scopes:
+   - **Public** (required, pre-selected)
+   - **Private**
+   - **Video Files**
+5. Click **Generate** — your personal access token will appear under **Personal Access Tokens**
+6. Copy the token immediately; you won't be able to see it again
 
-> **Note:** A Vimeo Standard or Advanced plan is required for download links.
+> **Note:** The **Video Files** scope requires a paid Vimeo plan (**Standard** or above). Without it, the tool cannot access download links.
 
-### 2. Get your Bunny Stream credentials
+### 2. Get your bunny.net Stream credentials
 
-1. Log in to [Bunny.net](https://panel.bunny.net)
+1. Log in to [bunny.net](https://panel.bunny.net)
 2. Open your Stream library → **API** section
 3. Copy the **Library ID** and **Library API Key**
 
@@ -63,7 +73,7 @@ You need API credentials from both Vimeo and Bunny.net.
 vimeo2bunny config
 ```
 
-You'll be prompted for your Vimeo token, Bunny Library ID, and Bunny API key.
+You'll be prompted for your Vimeo token, bunny.net Library ID, and bunny.net API key.
 
 Alternatively, set environment variables (or use a `.env` file):
 
@@ -111,14 +121,14 @@ vimeo2bunny status
 ## How It Works
 
 1. **Discover** — Fetches all videos and folders from your Vimeo account
-2. **Map folders** — Creates Bunny collections matching your Vimeo folder structure
-3. **Transfer** — For each video, gets a download URL from Vimeo and sends it to Bunny's fetch endpoint. Bunny downloads directly from Vimeo.
-4. **Metadata** — Copies title, description, and tags to the Bunny video
+2. **Map folders** — Creates bunny.net collections matching your Vimeo folder structure
+3. **Transfer** — For each video, gets a download URL from Vimeo and sends it to bunny.net's fetch endpoint. bunny.net downloads directly from Vimeo.
+4. **Metadata** — Copies title, description, and tags to the bunny.net video
 5. **Track** — Saves progress to `~/.vimeo2bunny/migration-state.json` so migrations can be resumed
 
 ### What gets migrated
 
-| Vimeo | Bunny | Notes |
+| Vimeo | bunny.net | Notes |
 |-------|-------|-------|
 | `name` | `title` | Direct mapping |
 | `description` | `metaTags[description]` | Stored as meta tag |
@@ -127,7 +137,7 @@ vimeo2bunny status
 
 ## Troubleshooting
 
-**"No download link available"** — Your Vimeo plan must be Standard or Advanced to access download links.
+**"No download link available"** — Your Vimeo plan must be **Standard** or above to access download links.
 
 **"URL expired"** — Vimeo download URLs expire after 24 hours. The tool fetches fresh URLs, but very long pauses may require restarting.
 
