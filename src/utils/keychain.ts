@@ -76,6 +76,8 @@ export async function setVimeoTokenInKeychain(token: string): Promise<boolean> {
   if (!kt) return false;
 
   try {
+    // Delete first to avoid duplicate keychain entries on macOS
+    await kt.deletePassword(SERVICE_NAME, VIMEO_TOKEN_ACCOUNT).catch(() => {});
     await kt.setPassword(SERVICE_NAME, VIMEO_TOKEN_ACCOUNT, token);
     return true;
   } catch {
@@ -111,6 +113,8 @@ export async function setBunnyApiKeyInKeychain(apiKey: string): Promise<boolean>
   if (!kt) return false;
 
   try {
+    // Delete first to avoid duplicate keychain entries on macOS
+    await kt.deletePassword(SERVICE_NAME, BUNNY_API_KEY_ACCOUNT).catch(() => {});
     await kt.setPassword(SERVICE_NAME, BUNNY_API_KEY_ACCOUNT, apiKey);
     return true;
   } catch {
@@ -146,6 +150,8 @@ export async function setBunnyLibraryIdInKeychain(libraryId: string): Promise<bo
   if (!kt) return false;
 
   try {
+    // Delete first to avoid duplicate keychain entries on macOS
+    await kt.deletePassword(SERVICE_NAME, BUNNY_LIBRARY_ID_ACCOUNT).catch(() => {});
     await kt.setPassword(SERVICE_NAME, BUNNY_LIBRARY_ID_ACCOUNT, libraryId);
     return true;
   } catch {
