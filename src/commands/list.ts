@@ -161,7 +161,7 @@ async function listVideos(vimeoClient: ReturnType<typeof createVimeoClient>): Pr
       logger.newline();
       logger.warn(
         `${totalVideos - videosWithDownload} videos don't have download links. ` +
-          'These may require a Vimeo Pro/Premium/Business account to migrate.'
+          'These may require a Vimeo Standard plan or above to migrate.'
       );
     }
   } catch (error) {

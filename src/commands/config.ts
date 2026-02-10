@@ -68,7 +68,7 @@ export async function configCommand(): Promise<void> {
     if (!accountInfo.hasDownloadAccess) {
       logger.warn(
         'Warning: Your Vimeo account may not have download access. ' +
-          'Pro/Premium/Business plan is required for video download links.'
+          'Standard plan or above is required for video download links.'
       );
     }
 
