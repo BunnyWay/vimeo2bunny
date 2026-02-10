@@ -134,17 +134,28 @@ export async function setBunnyConfigAsync(libraryApiKey: string, libraryId: stri
   const keychainOk = await checkKeychainAvailable();
 
   if (keychainOk) {
+    // Always clear old plaintext config first to avoid stale data
+    config.set('bunny', {});
+    
     const apiKeySuccess = await setBunnyApiKeyInKeychain(libraryApiKey);
     const libraryIdSuccess = await setBunnyLibraryIdInKeychain(libraryId);
 
     if (apiKeySuccess && libraryIdSuccess) {
-      // Clear old plaintext storage
-      config.set('bunny', {});
+      // Both saved successfully to keychain
+      return;
+    }
+
+    // Partial failure: restore to plaintext for failed items
+    if (!apiKeySuccess || !libraryIdSuccess) {
+      config.set('bunny', {
+        libraryApiKey: apiKeySuccess ? undefined : libraryApiKey,
+        libraryId: libraryIdSuccess ? undefined : libraryId,
+      });
       return;
     }
   }
 
-  // Fallback to conf storage
+  // Fallback to conf storage (keychain not available)
   config.set('bunny', { libraryApiKey, libraryId });
 }
 

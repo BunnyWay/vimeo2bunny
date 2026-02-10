@@ -11,6 +11,7 @@ import {
   isUsingKeychain,
   getVimeoTokenAsync,
   getBunnyLibraryApiKeyAsync,
+  getBunnyLibraryIdAsync,
 } from '../utils/config';
 import { logger } from '../utils/logger';
 import { createSpinner } from '../utils/progress';
@@ -106,6 +107,15 @@ export async function configCommand(): Promise<void> {
     );
 
     await setBunnyConfigAsync(bunnyLibraryApiKey, bunnyLibraryId);
+
+    // Verify the configuration was saved correctly
+    const savedLibraryId = await getBunnyLibraryIdAsync();
+    if (savedLibraryId !== bunnyLibraryId) {
+      logger.warn(
+        `Warning: Saved library ID (${savedLibraryId}) differs from configured value (${bunnyLibraryId}). ` +
+        'This may indicate a keychain issue. Try running "vimeo2bunny config:reset" and reconfiguring.'
+      );
+    }
   } catch (error) {
     bunnySpinner.fail('Bunny validation failed');
     logger.error(error instanceof Error ? error.message : 'Unknown error');
