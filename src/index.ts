@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-import { Command, InvalidArgumentError } from 'commander';
+import { Command, CommanderError, InvalidArgumentError } from 'commander';
 import dotenv from 'dotenv';
 import { configCommand, configResetCommand } from './commands/config';
 import { listCommand } from './commands/list';
@@ -49,7 +49,7 @@ const program = new Command();
 program
   .name('vimeo2bunny')
   .description('CLI tool to migrate videos from Vimeo to Bunny.net Stream')
-  .version('1.0.0');
+  .version(require('../package.json').version);
 
 // Config command
 program
@@ -97,9 +97,8 @@ async function main(): Promise<void> {
   try {
     await program.parseAsync(process.argv);
   } catch (error) {
-    if (error instanceof Error && error.message.includes('commander')) {
-      // Commander error (invalid command, etc.) - already handled
-      process.exit(1);
+    if (error instanceof CommanderError) {
+      process.exit(error.exitCode);
     }
     console.error('Error:', error instanceof Error ? error.message : error);
     process.exit(1);
