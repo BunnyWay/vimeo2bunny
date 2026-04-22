@@ -6,7 +6,7 @@ import {
   VimeoDownload,
 } from '../types';
 import { logger } from '../utils/logger';
-import { DEFAULT_REQUEST_TIMEOUT } from '../utils/constants';
+import { DEFAULT_REQUEST_TIMEOUT, USER_AGENT } from '../utils/constants';
 import { validateVimeoId } from '../utils/security';
 
 const VIMEO_API_BASE = 'https://api.vimeo.com';
@@ -29,6 +29,7 @@ export class VimeoClient {
         Authorization: `Bearer ${accessToken}`,
         'Content-Type': 'application/json',
         Accept: 'application/vnd.vimeo.*+json;version=3.4',
+        'User-Agent': USER_AGENT,
       },
     });
 

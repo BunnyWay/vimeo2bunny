@@ -8,7 +8,7 @@ import {
   BunnyVideoStatus,
 } from '../types';
 import { logger } from '../utils/logger';
-import { DEFAULT_REQUEST_TIMEOUT, DEFAULT_PROCESSING_TIMEOUT } from '../utils/constants';
+import { DEFAULT_REQUEST_TIMEOUT, DEFAULT_PROCESSING_TIMEOUT, USER_AGENT } from '../utils/constants';
 import { validateBunnyGuid, safeErrorMessage } from '../utils/security';
 
 const BUNNY_VIDEO_API_BASE = 'https://video.bunnycdn.com';
@@ -40,6 +40,7 @@ export class BunnyClient {
         AccessKey: apiKey,
         'Content-Type': 'application/json',
         Accept: 'application/json',
+        'User-Agent': USER_AGENT,
       },
     });
 
