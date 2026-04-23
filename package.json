@@ -1,6 +1,6 @@
 {
   "name": "vimeo2bunny",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "CLI tool to migrate videos from Vimeo to bunny.net Stream",
   "main": "dist/index.js",
   "bin": {
@@ -48,7 +48,7 @@
   },
   "dependencies": {
     "@inquirer/prompts": "^7.10.1",
-    "axios": "^1.13.5",
+    "axios": "^1.15.2",
     "chalk": "^4.1.2",
     "cli-progress": "^3.12.0",
     "commander": "^11.1.0",
@@ -59,6 +59,9 @@
   },
   "optionalDependencies": {
     "keytar": "^7.9.0"
+  },
+  "overrides": {
+    "follow-redirects": "^1.16.0"
   },
   "devDependencies": {
     "@types/cli-progress": "^3.11.5",
