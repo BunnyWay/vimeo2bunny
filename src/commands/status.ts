@@ -3,6 +3,11 @@ import { loadMigrationState, clearMigrationState } from '../utils/config';
 import { logger, formatDuration } from '../utils/logger';
 import { confirm } from '@inquirer/prompts';
 
+function truncate(value: string, max: number): string {
+  if (value.length <= max) return value;
+  return value.slice(0, max - 1) + '…';
+}
+
 export async function statusCommand(): Promise<void> {
   const state = loadMigrationState();
 
@@ -60,6 +65,19 @@ export async function statusCommand(): Promise<void> {
       chalk.gray('░'.repeat(barLength - filledLength));
     logger.newline();
     logger.info(`Progress: [${bar}] ${percent}%`);
+  }
+
+  // Show completed video mappings (Vimeo → Bunny)
+  if (completed.length > 0) {
+    logger.newline();
+    logger.info(chalk.bold('Video Mappings (Vimeo → Bunny):'));
+    logger.table(
+      completed.map((m) => ({
+        'Vimeo ID': m.vimeoVideoId,
+        'Title': truncate(m.vimeoVideoName, 40),
+        'Bunny GUID': m.bunnyVideoId || '',
+      }))
+    );
   }
 
   // Show failed videos
