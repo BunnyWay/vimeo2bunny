@@ -73,9 +73,9 @@ export async function statusCommand(): Promise<void> {
     logger.info(chalk.bold('Video Mappings (Vimeo → Bunny):'));
     logger.table(
       completed.map((m) => ({
-        'Vimeo ID': m.vimeoVideoId,
-        'Title': truncate(m.vimeoVideoName, 40),
-        'Bunny GUID': m.bunnyVideoId || '',
+        'Vimeo ID': m.vimeoVideoId || '(unknown)',
+        'Title': truncate(m.vimeoVideoName || '(untitled)', 40),
+        'Bunny GUID': m.bunnyVideoId || '(missing)',
       }))
     );
   }

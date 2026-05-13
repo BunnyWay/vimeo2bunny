@@ -566,9 +566,9 @@ export class MigrationService {
       logger.info('Video mappings (Vimeo → Bunny):');
       logger.table(
         completed.map((m) => ({
-          'Vimeo ID': m.vimeoVideoId,
-          'Title': truncate(stripAnsi(m.vimeoVideoName), 40),
-          'Bunny GUID': m.bunnyVideoId || '',
+          'Vimeo ID': m.vimeoVideoId || '(unknown)',
+          'Title': truncate(stripAnsi(m.vimeoVideoName) || '(untitled)', 40),
+          'Bunny GUID': m.bunnyVideoId || '(missing)',
         }))
       );
     }
