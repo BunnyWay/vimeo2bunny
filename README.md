@@ -1,5 +1,7 @@
 # vimeo2bunny
 
+DEPRECATED: Use bunny cli instead: https://bunny.net/docs/stream/migrate-from-vimeo
+
 Migrate videos from Vimeo to [bunny.net Stream](https://bunny.net/stream/). Videos transfer directly from Vimeo to bunny.net via URL fetch — nothing is downloaded to your machine.
 
 ## Quick Start
