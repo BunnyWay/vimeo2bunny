@@ -24,6 +24,11 @@ import {
   stripAnsi,
 } from '../utils/security';
 
+function truncate(value: string, max: number): string {
+  if (value.length <= max) return value;
+  return value.slice(0, max - 1) + '…';
+}
+
 export interface MigrationOptions {
   dryRun?: boolean;
   folderId?: string;
@@ -556,11 +561,25 @@ export class MigrationService {
       logger.warn(`Pending: ${pending.length}`);
     }
 
-    logger.newline();
-    logger.info('Collections created:');
-    this.state.folderMappings.forEach((m) => {
-      logger.info(`  - ${m.vimeoFolderName} → ${m.bunnyCollectionId}`);
-    });
+    if (completed.length > 0) {
+      logger.newline();
+      logger.info('Video mappings (Vimeo → Bunny):');
+      logger.table(
+        completed.map((m) => ({
+          'Vimeo ID': m.vimeoVideoId || '(unknown)',
+          'Title': truncate(stripAnsi(m.vimeoVideoName) || '(untitled)', 40),
+          'Bunny GUID': m.bunnyVideoId || '(missing)',
+        }))
+      );
+    }
+
+    if (this.state.folderMappings.length > 0) {
+      logger.newline();
+      logger.info('Collections created:');
+      this.state.folderMappings.forEach((m) => {
+        logger.info(`  - ${m.vimeoFolderName} → ${m.bunnyCollectionId}`);
+      });
+    }
   }
 
   getState(): MigrationState | null {
